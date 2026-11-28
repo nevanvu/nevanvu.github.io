@@ -55,8 +55,10 @@ export type Role = {
   org: string;
   dates: string;
   points: string[];
-  /** White-on-blue company logo in /public, shown beside the org name. */
+  /** Company logo in /public, drawn in white on the brand colour below. */
   logo?: string;
+  /** Brand colour that fills the logo's whole tile, like a company icon. */
+  brand?: string;
 };
 
 export const experience: Role[] = [
@@ -70,7 +72,8 @@ export const experience: Role[] = [
     title: "Jr. Associate QA Engineer",
     org: "Export Development Canada",
     dates: "Jul 2025 – Aug 2026",
-    logo: "/edc-logo.png",
+    logo: "/edc-logo.svg",
+    brand: "#1a66b2",
     points: [
       "Worked within the DevSecOps Platform team to build test automation and maintain CI/CD pipelines across 5 production applications at EDC.",
     ],

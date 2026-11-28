@@ -132,17 +132,11 @@ function UOttawaMark({ src }: { src: string }) {
   );
 }
 
-// The EDC logo is white on brand blue; keying alpha off the red channel keeps
-// the white and drops the blue. Decorative: the org name sits beside it.
+// A company logo (EDC's, from edc.ca's header), turned white by CSS and set on
+// a tile filled with the brand colour, like an app icon. Decorative: the org
+// name sits beside it.
 function OrgLogo({ src }: { src: string }) {
-  return (
-    <svg className="org-logo" viewBox="0 0 236 100" width="236" height="100" aria-hidden="true" focusable="false">
-      <filter id="org-ink" colorInterpolationFilters="sRGB">
-        <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.45 0 0 0 -0.4" />
-      </filter>
-      <image href={src} width="236" height="100" filter="url(#org-ink)" />
-    </svg>
-  );
+  return <img className="org-logo" src={src} width={78} height={28} alt="" decoding="async" />;
 }
 
 // Stands in for a company logo on roles without one, such as self-directed
@@ -371,7 +365,11 @@ export default function Home() {
           <ol className="jobs">
             {experience.map((role) => (
               <li key={`${role.title}-${role.org}`} className="job job-marked">
-                <span className="job-mark" aria-hidden="true">
+                <span
+                  className={role.brand ? "job-mark job-mark-brand" : "job-mark"}
+                  style={role.brand ? ({ "--brand": role.brand } as React.CSSProperties) : undefined}
+                  aria-hidden="true"
+                >
                   {role.logo ? <OrgLogo src={`${base}${role.logo}`} /> : <BuildIcon />}
                 </span>
                 <div className="job-body">

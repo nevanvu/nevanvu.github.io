@@ -1772,40 +1772,48 @@ button {
 
 /* Scoped to the actions row so it outranks the shared .button sizes, which
    come later in this file. */
-/* Clear liquid glass: a thick pill of colourless glass you see straight
-   through. Little blur, so the card behind stays visible, just brightened
-   as if through a lens. What makes it read as glass is the light on it: a
-   bright rim all round (with a faint cool/warm split, the way thick glass
-   disperses light), a soft glow just inside the edge where the glass is
-   thickest, a gloss across the top, and the label floating inside with a
-   shadow on the glass behind. One moving light: a highlight that follows
-   the pointer. */
+/* Calm white glass: a rounded pill of frosted glass in whites and soft
+   greys, lit from above. It blurs the card behind it and lets a little of
+   it through, edged with a crisp white hairline and a softer bright rim
+   just inside. A faint white glow spreads around it instead of a hard
+   shadow, so it seems to float. The label is a dark graphite, so it reads
+   clearly on the pale glass; the ▶ sits in a small white disc. */
 .welcome-actions > .welcome-enter {
-  /* No rim of its own: the moving silver ring outside is its edge. */
   --glass-btn:
-    inset 0 0 14px rgb(255 255 255 / 0.14),
-    inset 0 -12px 16px -12px rgb(255 255 255 / 0.3),
-    0 1px 1px rgb(20 10 4 / 0.2),
-    0 12px 26px -12px rgb(20 10 4 / 0.55);
+    inset 0 0 0 1px rgb(255 255 255 / 0.75),
+    inset 0 1.5px 1px rgb(255 255 255 / 0.95),
+    inset 0 -10px 16px -10px rgb(150 155 165 / 0.35),
+    0 1px 2px rgb(20 20 25 / 0.12),
+    0 10px 28px -12px rgb(20 20 25 / 0.35),
+    0 0 24px rgb(255 255 255 / 0.18);
   position: relative;
   isolation: isolate;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 52px;
-  padding-inline: 1.75rem;
+  gap: 0.6rem;
+  min-height: 56px;
+  padding-inline: 0.6rem 1.2rem;
   font-size: var(--fs-md);
+  font-weight: 600;
   letter-spacing: -0.017em;
-  color: var(--champagne);
-  text-shadow: 0 2px 6px rgb(20 10 4 / 0.55), 0 0 1px rgb(20 10 4 / 0.3);
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.04) 52%, rgb(255 255 255 / 0.1));
+  color: #2b2d31;
+  background:
+    radial-gradient(140% 120% at 50% 0%, rgb(255 255 255 / 0.7), transparent 60%),
+    linear-gradient(180deg, rgb(248 249 250 / 0.82), rgb(226 229 233 / 0.74));
   box-shadow: var(--glass-btn);
-  -webkit-backdrop-filter: blur(2px) saturate(1.3) brightness(1.18);
-  backdrop-filter: blur(2px) saturate(1.3) brightness(1.18);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  backdrop-filter: blur(24px) saturate(1.2);
   /* Springs: it settles with a touch of give, like something with mass. */
   transition:
     transform 520ms cubic-bezier(0.34, 1.56, 0.64, 1),
     box-shadow 300ms var(--ease-out),
     background-color 300ms ease;
+}
+
+@media (hover: hover) {
+  /* On hover the glow brightens a touch. */
+  .welcome-actions > .welcome-enter:hover {
+    box-shadow: var(--glass-btn), 0 0 34px rgb(255 255 255 / 0.28);
+  }
 }
 
 /* The gloss: a bright band across the top half, the lens's reflection. */
@@ -1815,7 +1823,7 @@ button {
   z-index: -1;
   inset: 1px 6% 50% 6%;
   border-radius: 999px;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.45), rgb(255 255 255 / 0));
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0));
   /* soft at the ends, so it reads as light on the glass, not a strip */
   mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
   pointer-events: none;
@@ -1828,7 +1836,7 @@ button {
   z-index: -1;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(5rem 3rem at var(--bx, 50%) var(--by, 30%), rgb(255 255 255 / 0.55), transparent 70%);
+  background: radial-gradient(5rem 3rem at var(--bx, 50%) var(--by, 30%), rgb(255 255 255 / 0.7), transparent 70%);
   opacity: 0;
   transition: opacity 250ms ease;
   pointer-events: none;
@@ -1852,173 +1860,8 @@ button {
   transition-timing-function: var(--ease-out);
 }
 
-/* The outer ring: a thin rim of polished white gold around the glass, like
-   a bezel, and the glass's only edge. The long straight runs catch the
-   light and read a bright, warm white; the round ends turn away from it
-   and fall to a deeper champagne gold, the lower one deepest.
-
-   Set into the rim, like stones in a band, six diamond facets stay put
-   and twinkle: each a hard white point between two faint darker facets,
-   in two groups that flash out of step so the rim never pulses as one.
-   Over all of it, tiny diamond sparks slide along the rim: a dip of
-   darker silver, a warm white-gold edge, a white-hot centre and a cool,
-   icy diamond-white edge, then silver again. No colour, only the whites of
-   precious metal and stone. */
-@property --ring-a {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@property --ring-tw-a {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 1;
-}
-
-@property --ring-tw-b {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 1;
-}
-
-.welcome-ring {
-  --ring-spark:
-    transparent 0deg,
-    transparent 45deg,
-    rgb(120 116 110 / 0.65) 51deg,
-    #e9dcbc 54.5deg,
-    #fff 57deg,
-    #fff 60deg,
-    #e8f2ff 62.5deg,
-    rgb(120 116 110 / 0.65) 66deg,
-    transparent 72deg,
-    transparent 180deg;
-  position: absolute;
-  inset: -2px;
-  z-index: -2;
-  padding: 2px;
-  border-radius: 999px;
-  pointer-events: none;
-  background:
-    conic-gradient(from var(--ring-a), var(--ring-spark)),
-    conic-gradient(from calc(var(--ring-a) + 180deg), var(--ring-spark)),
-    conic-gradient(from calc(var(--ring-a) + 100deg), var(--ring-spark)),
-    /* the fixed diamond facets, two groups twinkling out of step */
-    conic-gradient(
-      transparent 0deg,
-      transparent 18deg,
-      rgb(120 100 68 / calc(0.45 * var(--ring-tw-a))) 20deg,
-      rgb(255 255 255 / var(--ring-tw-a)) 21.4deg,
-      rgb(255 255 255 / var(--ring-tw-a)) 22.6deg,
-      rgb(232 242 255 / calc(0.9 * var(--ring-tw-a))) 23.4deg,
-      rgb(120 100 68 / calc(0.45 * var(--ring-tw-a))) 24.4deg,
-      transparent 26.5deg,
-      transparent 126deg,
-      rgb(120 100 68 / calc(0.45 * var(--ring-tw-a))) 128deg,
-      rgb(255 255 255 / var(--ring-tw-a)) 129.4deg,
-      rgb(255 255 255 / var(--ring-tw-a)) 130.6deg,
-      rgb(232 242 255 / calc(0.9 * var(--ring-tw-a))) 131.4deg,
-      rgb(120 100 68 / calc(0.45 * var(--ring-tw-a))) 132.4deg,
-      transparent 134.5deg,
-      transparent 234deg,
-      rgb(120 100 68 / calc(0.45 * var(--ring-tw-a))) 236deg,
-      rgb(255 255 255 / var(--ring-tw-a)) 237.4deg,
-      rgb(255 255 255 / var(--ring-tw-a)) 238.6deg,
-      rgb(232 242 255 / calc(0.9 * var(--ring-tw-a))) 239.4deg,
-      rgb(120 100 68 / calc(0.45 * var(--ring-tw-a))) 240.4deg,
-      transparent 242.5deg,
-      transparent 360deg
-    ),
-    conic-gradient(
-      transparent 0deg,
-      transparent 72deg,
-      rgb(120 100 68 / calc(0.45 * var(--ring-tw-b))) 74deg,
-      rgb(255 255 255 / var(--ring-tw-b)) 75.4deg,
-      rgb(255 255 255 / var(--ring-tw-b)) 76.6deg,
-      rgb(232 242 255 / calc(0.9 * var(--ring-tw-b))) 77.4deg,
-      rgb(120 100 68 / calc(0.45 * var(--ring-tw-b))) 78.4deg,
-      transparent 80.5deg,
-      transparent 190deg,
-      rgb(120 100 68 / calc(0.45 * var(--ring-tw-b))) 192deg,
-      rgb(255 255 255 / var(--ring-tw-b)) 193.4deg,
-      rgb(255 255 255 / var(--ring-tw-b)) 194.6deg,
-      rgb(232 242 255 / calc(0.9 * var(--ring-tw-b))) 195.4deg,
-      rgb(120 100 68 / calc(0.45 * var(--ring-tw-b))) 196.4deg,
-      transparent 198.5deg,
-      transparent 298deg,
-      rgb(120 100 68 / calc(0.45 * var(--ring-tw-b))) 300deg,
-      rgb(255 255 255 / var(--ring-tw-b)) 301.4deg,
-      rgb(255 255 255 / var(--ring-tw-b)) 302.6deg,
-      rgb(232 242 255 / calc(0.9 * var(--ring-tw-b))) 303.4deg,
-      rgb(120 100 68 / calc(0.45 * var(--ring-tw-b))) 304.4deg,
-      transparent 306.5deg,
-      transparent 360deg
-    ),
-    linear-gradient(180deg, rgb(255 255 255 / 0.4), transparent 45%, rgb(110 88 50 / 0.3)),
-    linear-gradient(
-      90deg,
-      #857655 0%,
-      #b3a27c 4%,
-      #e2d5b6 12%,
-      #f5eedc 30%,
-      #fffcf3 50%,
-      #f5eedc 70%,
-      #e2d5b6 88%,
-      #b3a27c 96%,
-      #8a7a58 100%
-    );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .welcome-ring {
-    animation:
-      ring-spin 8s linear infinite,
-      ring-twinkle-a 2.6s linear infinite,
-      ring-twinkle-b 3.1s linear -1.3s infinite;
-  }
-  /* Under the pointer the light quickens, and once the run starts it
-     races. Welcome.tsx eases the spin's playback rate for that: changing
-     animation-duration here would make the sparks jump to a new spot. */
-}
-
-@keyframes ring-spin {
-  to {
-    --ring-a: 360deg;
-  }
-}
-
-/* Uneven flashes, so the facets glint rather than pulse. */
-@keyframes ring-twinkle-a {
-  0%, 100% { --ring-tw-a: 0.35; }
-  10% { --ring-tw-a: 1; }
-  20% { --ring-tw-a: 0.3; }
-  52% { --ring-tw-a: 0.55; }
-  60% { --ring-tw-a: 1; }
-  70% { --ring-tw-a: 0.35; }
-}
-
-@keyframes ring-twinkle-b {
-  0%, 100% { --ring-tw-b: 0.4; }
-  18% { --ring-tw-b: 0.3; }
-  28% { --ring-tw-b: 1; }
-  38% { --ring-tw-b: 0.35; }
-  78% { --ring-tw-b: 1; }
-  86% { --ring-tw-b: 0.4; }
-}
-
-@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
-  .welcome-ring {
-    display: none;
-  }
-}
-
-/* The focus ring sits just clear of the silver rim, not on top of it. */
 .welcome-actions > .welcome-enter:focus-visible {
-  outline-offset: 7px;
+  outline-offset: 4px;
 }
 
 /* The label sits above the gloss and highlight. The running label sits
@@ -2026,7 +1869,8 @@ button {
 .welcome-label {
   position: relative;
   display: grid;
-  justify-items: center;
+  /* Start-aligned so the label hugs the ▶, like Play beside its glyph. */
+  justify-items: start;
 }
 
 .welcome-label > * {
@@ -2037,11 +1881,20 @@ button {
   visibility: hidden;
 }
 
-/* The ▶ sits inline, just before the label. */
+/* The ▶ sits in a small white disc, a second, smaller piece of glass
+   raised off the pill, just before the label. */
 .welcome-play {
   position: relative;
   flex: none;
-  fill: currentColor;
+  box-sizing: border-box;
+  padding: 9px 8px 9px 10px;
+  border-radius: 50%;
+  fill: #2b2d31;
+  background: linear-gradient(180deg, #fff, #eef0f2);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.9),
+    0 0 0 0.5px rgb(120 125 135 / 0.25),
+    0 3px 8px -3px rgb(20 20 25 / 0.3);
 }
 
 /* While it runs, the button stays put but stops asking. */
@@ -2080,7 +1933,7 @@ button {
     background: #2a201a;
   }
   .welcome-actions > .welcome-enter {
-    background: #5a4638;
+    background: #eceef1;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -2112,9 +1965,9 @@ button {
     background: rgb(255 240 225 / 0.6);
   }
   .welcome-actions > .welcome-enter {
-    background: #3d3028;
-    box-shadow: inset 0 0 0 1.5px rgb(255 240 225 / 0.8);
-    text-shadow: none;
+    background: #fff;
+    color: #111;
+    box-shadow: inset 0 0 0 1.5px #111;
   }
 }
 
@@ -2181,7 +2034,7 @@ button {
   /* Once the card is in, the button bounces once: it pops out toward the
      viewer, rebounds in, wobbles and settles, like a drop of glass jelly,
      so the next step reads as yours. One bounce, not a loop, so it never
-     nags; the ring's travelling light keeps it alive after that. It moves
+     nags. It moves
      with the scale property, leaving transform free for the hover swell
      and the press squish. */
   .welcome .welcome-actions > .welcome-enter {
@@ -2541,18 +2394,23 @@ button {
 
 .org-logo {
   display: block;
-  width: 2.5rem;
+  width: 62%;
   height: auto;
+}
+
+/* A company icon: the brand colour fills the whole tile, logo in white. */
+.job-mark-brand {
+  background: var(--brand);
+}
+
+.job-mark-brand .org-logo {
+  filter: brightness(0) invert(1);
 }
 
 @media (max-width: 639px) {
   .job.job-marked {
     --mark: 2.75rem;
     --mark-gap: var(--space-3);
-  }
-
-  .org-logo {
-    width: 2.125rem;
   }
 }
 
@@ -3476,10 +3334,6 @@ html:has(.project-dialog[open]) {
     border-radius: 22px;
     background: var(--fill-3);
     box-shadow: var(--glass-shine);
-  }
-
-  #experience .org-logo {
-    width: 3.375rem;
   }
 
   #experience .job-mark .line-icon {
