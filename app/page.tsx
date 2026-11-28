@@ -378,9 +378,13 @@ export default function Home() {
                       {role.title}
                       <span className="job-org">{role.org}</span>
                     </h3>
-                    <p className="job-meta" data-current={role.dates.includes("Present") || undefined}>
-                      {role.dates}
-                    </p>
+                    {/* On desktop this slot is exactly one title line tall, so the
+                        dates and the Present capsule both centre on the title. */}
+                    <div className="job-when">
+                      <p className="job-meta" data-current={role.dates.includes("Present") || undefined}>
+                        {role.dates}
+                      </p>
+                    </div>
                   </div>
                   <ul className="job-points">
                     {role.points.map((p) => (

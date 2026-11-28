@@ -2339,6 +2339,10 @@ button {
   gap: var(--space-1) var(--space-4);
 }
 
+.job-when {
+  display: contents;
+}
+
 .job-title {
   display: flex;
   flex-wrap: wrap;
@@ -2437,6 +2441,15 @@ button {
 .job-points li {
   position: relative;
   padding-left: var(--space-4);
+}
+
+/* A lone highlight has nothing to separate it from, so it drops the bullet. */
+.job-points li:only-child {
+  padding-left: 0;
+}
+
+.job-points li:only-child::before {
+  display: none;
 }
 
 .job-points li::before {
@@ -3316,7 +3329,7 @@ html:has(.project-dialog[open]) {
   padding: 0.25rem 0.625rem 0.25rem 0.5rem;
   border-radius: 999px;
   font-family: var(--font-display);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: 0.005em; /* small text: a hair of positive tracking */
@@ -3338,8 +3351,9 @@ html:has(.project-dialog[open]) {
 
 /* A live pulse: a ring leaves the dot, grows and fades, like iOS's "live"
    indicators. It's a copy of the dot laid exactly over it, animating only
-   transform and opacity so it stays on the compositor. One pulse every
-   2s, a calm heartbeat rather than a slow, queasy drift. */
+   transform and opacity so it stays on the compositor. It beats three
+   times, 2s apart, when Experience starts running (scrolled into view),
+   then rests: status shown once, not motion that pulls at the reader. */
 .job-meta[data-current] {
   position: relative;
 }
@@ -3355,7 +3369,12 @@ html:has(.project-dialog[open]) {
   border-radius: 50%;
   background: currentColor;
   pointer-events: none;
-  animation: live-pulse 2s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+  opacity: 0;
+  animation: live-pulse 2s cubic-bezier(0.2, 0.7, 0.3, 1) 0.4s 3 both;
+}
+
+.stage[data-state="queued"] .job-meta[data-current]::after {
+  animation: none;
 }
 
 @keyframes live-pulse {
@@ -3391,23 +3410,26 @@ html:has(.project-dialog[open]) {
    panel's height: the app-icon logo on the left, the role and highlights
    in the middle, and the dates at the top right, like a list of widgets. */
 @media (min-width: 960px) {
+  /* Tiles take the height their content needs; the panel centres them. */
   #experience .jobs {
-    flex: 1;
     display: grid;
-    grid-auto-rows: 1fr;
     gap: var(--space-4);
   }
 
+  /* Each tile is a light glass layer on the panel, with a hairline edge
+     where light catches it so the two surfaces stay distinct. The icon
+     lines up with the title and company, like a row in Settings. */
   #experience .job.job-marked {
     --mark: 4.5rem;
+    --title-size: clamp(1.625rem, 1.1rem + 0.9vw, 2.125rem);
     display: grid;
     grid-template-columns: var(--mark) minmax(0, 1fr);
     column-gap: var(--space-6);
-    align-items: center;
+    align-items: start;
     padding: var(--space-6) var(--space-7);
     border-radius: 22px;
     background: var(--fill-3);
-    box-shadow: var(--glass-shine);
+    box-shadow: var(--glass-shine), inset 0 0 0 0.5px rgb(255 232 205 / 0.16);
   }
 
   #experience .job-mark .line-icon {
@@ -3438,7 +3460,7 @@ html:has(.project-dialog[open]) {
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-2);
-    font-size: clamp(1.625rem, 1.1rem + 0.9vw, 2.125rem);
+    font-size: var(--title-size);
     font-weight: 700;
     line-height: 1.12;
     letter-spacing: -0.021em;
@@ -3463,15 +3485,28 @@ html:has(.project-dialog[open]) {
     top: 0.7em;
   }
 
-  #experience .job-meta {
+  /* One title line tall, so whatever sits here centres on the title. */
+  #experience .job-when {
     grid-column: 2;
     grid-row: 1;
-    justify-self: end;
-    padding-top: 0.375rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: calc(var(--title-size) * 1.12);
+  }
+
+  #experience .job-when > .job-meta {
+    align-self: center;
+  }
+
+  /* Dates are metadata: quieter than the company name, the same size as
+     the Present capsule, with figures that don't jitter. */
+  #experience .job-meta {
     font-family: var(--font-display);
-    font-size: var(--fs-md);
-    font-weight: 600;
-    letter-spacing: -0.012em;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
     color: var(--ink-2);
     white-space: nowrap;
   }
