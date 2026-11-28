@@ -66,7 +66,7 @@ export const experience: Role[] = [
     title: "Builder",
     org: "Career training",
     dates: "Present",
-    points: ["Building personal projects with AI."],
+    points: ["Building personal projects to continuously improve and learn."],
   },
   {
     title: "Jr. Associate QA Engineer",
