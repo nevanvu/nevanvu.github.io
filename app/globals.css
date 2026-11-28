@@ -2400,7 +2400,15 @@ button {
 
 /* A company icon: the brand colour fills the whole tile, logo in white. */
 .job-mark-brand {
+  color: #fff;
   background: var(--brand);
+}
+
+/* An icon on a brand tile is a touch bolder and casts a faint shadow so it
+   stands off the colour. */
+.job-mark-brand .line-icon {
+  stroke-width: 2.25;
+  filter: drop-shadow(0 1px 1px rgb(120 30 20 / 0.35));
 }
 
 .job-mark-brand .org-logo {

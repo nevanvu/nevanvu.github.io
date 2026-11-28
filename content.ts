@@ -57,7 +57,8 @@ export type Role = {
   points: string[];
   /** Company logo in /public, drawn in white on the brand colour below. */
   logo?: string;
-  /** Brand colour that fills the logo's whole tile, like a company icon. */
+  /** Colour or gradient that fills the role's whole tile, like an app icon;
+   *  the logo or icon on it is drawn in white. */
   brand?: string;
 };
 
@@ -66,6 +67,8 @@ export const experience: Role[] = [
     title: "Builder",
     org: "Career training",
     dates: "Present",
+    // Warm sunset, in step with the site's honey and amber.
+    brand: "linear-gradient(145deg, #ffc046, #ff7a3d 52%, #e8436a)",
     points: ["Building personal projects to continuously improve and learn."],
   },
   {
