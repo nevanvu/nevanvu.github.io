@@ -3309,16 +3309,19 @@ html:has(.project-dialog[open]) {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  color: var(--pass);
+  font-weight: 600;
+  color: #4cd964; /* bright system green, legible on the dark glass */
+  text-shadow: 0 0 10px rgb(52 199 89 / 0.35);
 }
 
+/* The dot matches the top bar's passed dots: solid, bright, softly lit. */
 .job-meta[data-current]::before {
   content: "";
-  width: 0.4375rem;
-  height: 0.4375rem;
+  width: 0.5rem;
+  height: 0.5rem;
   border-radius: 50%;
-  background: currentColor;
-  box-shadow: 0 0 8px currentColor;
+  background: var(--pass-fill);
+  box-shadow: 0 0 0 2px rgb(52 199 89 / 0.2), 0 0 10px rgb(52 199 89 / 0.75);
 }
 
 /* On desktop the roles stack as full-width glass tiles that share the
@@ -3408,10 +3411,6 @@ html:has(.project-dialog[open]) {
     letter-spacing: -0.012em;
     color: var(--ink-2);
     white-space: nowrap;
-  }
-
-  #experience .job-meta[data-current] {
-    color: var(--pass);
   }
 }
 
