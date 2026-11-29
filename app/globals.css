@@ -1,3 +1,12 @@
+/* Tailwind's theme and utility classes only, for the Liqui components in
+   components/ui. Its preflight reset is left out, so the site's own base
+   styles below stay as they are. */
+@layer theme, base, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@custom-variant dark (&:is(.dark *));
+
 /* ---------- Tokens ---------- */
 /* Frosted glass floating in front of a room photo, warm and cozy: glass
    tinted like honey in lamplight, cream text, caramel and sand accents, a
@@ -83,6 +92,23 @@
   --header-top: var(--space-3);
   --header-h: 3.5rem;
   --header-total: calc(var(--header-top) + var(--header-h));
+  /* Liqui's glass, retuned to this site: cream text, a honey tint that
+     catches lamplight on one corner and settles into shade on the other, a
+     warm rim, brown shadows, and the site's own focus colour as the accent. */
+  --lq-text: var(--ink);
+  --lq-text-dim: var(--ink-2);
+  --lq-tint: rgb(255 232 205 / 0.12);
+  --lq-tint-deep: rgb(40 28 20 / 0.22);
+  --lq-rim-hi: rgb(255 240 220 / 0.55);
+  --lq-rim-lo: rgb(255 228 198 / 0.15);
+  --lq-shadow: var(--glass-drop);
+  --lq-highlight: rgb(255 240 225 / 0.4);
+  --lq-control: rgb(255 240 225 / 0.16);
+  --lq-control-rim: rgb(255 228 198 / 0.28);
+  --lq-accent: var(--focus);
+  --lq-danger: #ff453a;
+  --lq-danger-text: #ff6961;
+  --lq-scrim: rgb(20 12 6 / 0.42);
 }
 
 @media (min-width: 640px) {
@@ -101,15 +127,20 @@
 }
 
 /* ---------- Base ---------- */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+/* The reset sits in a layer, under Tailwind's utilities, so the Liqui
+   components' padding and margins aren't zeroed. Every unlayered rule in
+   this file still outranks it, as before. */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 
-* {
-  margin: 0;
-  padding: 0;
+  * {
+    margin: 0;
+    padding: 0;
+  }
 }
 
 html {
@@ -1770,132 +1801,41 @@ button {
   justify-content: center;
 }
 
-/* Scoped to the actions row so it outranks the shared .button sizes, which
-   come later in this file. */
-/* Calm white glass: a rounded pill of frosted glass in whites and soft
-   greys, lit from above. It blurs the card behind it and lets a little of
-   it through, edged with a crisp white hairline and a softer bright rim
-   just inside. A faint white glow spreads around it instead of a hard
-   shadow, so it seems to float. The label is a dark graphite, so it reads
-   clearly on the pale glass; the ▶ sits in a small white disc. */
-.welcome-actions > .welcome-enter {
-  --glass-btn:
-    inset 0 0 0 1px rgb(255 255 255 / 0.75),
-    inset 0 1.5px 1px rgb(255 255 255 / 0.95),
-    inset 0 -10px 16px -10px rgb(150 155 165 / 0.35),
-    0 1px 2px rgb(20 20 25 / 0.12),
-    0 10px 28px -12px rgb(20 20 25 / 0.35),
-    0 0 24px rgb(255 255 255 / 0.18);
-  position: relative;
-  isolation: isolate;
-  justify-content: center;
-  gap: 0.6rem;
-  min-height: 56px;
-  padding-inline: 0.6rem 1.2rem;
-  font-size: var(--fs-md);
+/* The label's type matches the site's other buttons (.button). */
+.welcome-actions > .welcome-enter .liqui-glass__content {
   font-weight: 600;
-  letter-spacing: -0.017em;
-  color: #2b2d31;
-  background:
-    radial-gradient(140% 120% at 50% 0%, rgb(255 255 255 / 0.7), transparent 60%),
-    linear-gradient(180deg, rgb(248 249 250 / 0.82), rgb(226 229 233 / 0.74));
-  box-shadow: var(--glass-btn);
-  -webkit-backdrop-filter: blur(24px) saturate(1.2);
-  backdrop-filter: blur(24px) saturate(1.2);
-  /* Springs: it settles with a touch of give, like something with mass. */
-  transition:
-    transform 520ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 300ms var(--ease-out),
-    background-color 300ms ease;
+  letter-spacing: -0.022em;
 }
 
-@media (hover: hover) {
-  /* On hover the glow brightens a touch. */
-  .welcome-actions > .welcome-enter:hover {
-    box-shadow: var(--glass-btn), 0 0 34px rgb(255 255 255 / 0.28);
-  }
-}
-
-/* The gloss: a bright band across the top half, the lens's reflection. */
-.welcome-actions > .welcome-enter::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 1px 6% 50% 6%;
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0));
-  /* soft at the ends, so it reads as light on the glass, not a strip */
-  mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
-  pointer-events: none;
-}
-
-/* The highlight that follows the pointer across the glass. */
-.welcome-actions > .welcome-enter::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(5rem 3rem at var(--bx, 50%) var(--by, 30%), rgb(255 255 255 / 0.7), transparent 70%);
-  opacity: 0;
-  transition: opacity 250ms ease;
-  pointer-events: none;
-}
-
-@media (hover: hover) {
-  /* Hover: the glass swells a little and lights where the pointer is. */
-  .welcome-actions > .welcome-enter:hover {
-    transform: scale(1.04);
-  }
-  .welcome-actions > .welcome-enter:hover::before {
-    opacity: 1;
-  }
-}
-
-/* Press: the glass squishes like a drop under a finger, wider and flatter,
-   in 120ms; letting go springs it back with a little overshoot. */
-.welcome-actions > .welcome-enter:active {
-  transform: scale(1.05, 0.9);
-  transition-duration: 120ms;
-  transition-timing-function: var(--ease-out);
-}
-
-.welcome-actions > .welcome-enter:focus-visible {
-  outline-offset: 4px;
-}
-
-/* The label sits above the gloss and highlight. The running label sits
-   invisibly underneath it, so the pill doesn't jump when the text changes. */
+/* The label. The running label sits invisibly underneath it, so the button
+   doesn't jump when the text changes. */
 .welcome-label {
   position: relative;
   display: grid;
-  /* Start-aligned so the label hugs the ▶, like Play beside its glyph. */
-  justify-items: start;
+  justify-items: center;
 }
 
 .welcome-label > * {
   grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .welcome-label-ghost {
   visibility: hidden;
 }
 
-/* The ▶ sits in a small white disc, a second, smaller piece of glass
-   raised off the pill, just before the label. */
+/* The ▶, a plain glyph in the label's colour. */
 .welcome-play {
   position: relative;
   flex: none;
-  box-sizing: border-box;
-  padding: 9px 8px 9px 10px;
-  border-radius: 50%;
-  fill: #2b2d31;
-  background: linear-gradient(180deg, #fff, #eef0f2);
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.9),
-    0 0 0 0.5px rgb(120 125 135 / 0.25),
-    0 3px 8px -3px rgb(20 20 25 / 0.3);
+  width: 1.15em;
+  height: 1.15em;
+  fill: currentColor;
+  transition: opacity 200ms ease;
 }
+
 
 /* While it runs, the button stays put but stops asking. */
 .welcome-screen[data-run] .welcome-enter {
@@ -1932,11 +1872,6 @@ button {
   .welcome-display {
     background: #2a201a;
   }
-  .welcome-actions > .welcome-enter {
-    background: #eceef1;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
 }
 
 /* Increase contrast: a solid surface, a clear edge, and full-strength ink
@@ -1963,11 +1898,6 @@ button {
   }
   .welcome-step:not(:last-child)::after {
     background: rgb(255 240 225 / 0.6);
-  }
-  .welcome-actions > .welcome-enter {
-    background: #fff;
-    color: #111;
-    box-shadow: inset 0 0 0 1.5px #111;
   }
 }
 
@@ -3743,4 +3673,39 @@ html:has(.project-dialog[open]) {
   .pipeline.is-live .stage:not([data-focused]) > * {
     opacity: 0.7;
   }
+}
+
+@theme inline {
+  --lq-radius: 16px;
+  --color-lq-scrim: var(--lq-scrim);
+  --color-lq-danger-text: var(--lq-danger-text);
+  --color-lq-danger: var(--lq-danger);
+  --color-lq-accent: var(--lq-accent);
+  --color-lq-control-rim: var(--lq-control-rim);
+  --color-lq-control: var(--lq-control);
+  --color-lq-highlight: var(--lq-highlight);
+  --lq-shadow: var(--lq-shadow);
+  --color-lq-rim-lo: var(--lq-rim-lo);
+  --color-lq-rim-hi: var(--lq-rim-hi);
+  --color-lq-tint-deep: var(--lq-tint-deep);
+  --color-lq-tint: var(--lq-tint);
+  --color-lq-text-dim: var(--lq-text-dim);
+  --color-lq-text: var(--lq-text);
+}
+
+.dark {
+  --lq-text: rgba(255, 255, 255, 0.85);
+  --lq-text-dim: rgba(255, 255, 255, 0.55);
+  --lq-tint: rgba(30, 32, 46, 0.62);
+  --lq-tint-deep: rgba(18, 20, 32, 0.4);
+  --lq-rim-hi: rgba(255, 255, 255, 0.5);
+  --lq-rim-lo: rgba(255, 255, 255, 0.12);
+  --lq-shadow: 0 24px 60px rgba(0, 0, 5, 0.55), 0 4px 14px rgba(0, 0, 5, 0.35);
+  --lq-highlight: rgba(255, 255, 255, 0.18);
+  --lq-control: rgba(126, 128, 146, 0.3);
+  --lq-control-rim: rgba(255, 255, 255, 0.22);
+  --lq-accent: #0091ff;
+  --lq-danger: #ff4245;
+  --lq-danger-text: #ff6467;
+  --lq-scrim: rgba(0, 0, 6, 0.48);
 }

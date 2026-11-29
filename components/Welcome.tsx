@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 import { StageIcon } from "@/components/StageIcon";
+import { Button } from "@/components/ui/button";
 import { stages, welcome } from "@/content";
 
 // When the welcome lifts, the boot script's failsafe stops waiting and the
@@ -28,11 +29,12 @@ export function Welcome({ style }: { style?: CSSProperties }) {
 
     const card = el.querySelector<HTMLElement>(".welcome-card")!;
     const time = el.querySelector<HTMLElement>("[data-welcome-time]")!;
-    const enter = el.querySelector<HTMLButtonElement>("[data-welcome-enter]")!;
+    const enter = el.querySelector<HTMLElement>("[data-welcome-enter]")!;
     const label = enter.querySelector<HTMLElement>("[data-welcome-label]")!;
     const steps = Array.from(el.querySelectorAll<HTMLElement>("[data-welcome-stage]"));
     let runTimer = 0;
     let clock = 0;
+
 
     // The clock: hours and minutes in the visitor's own locale, kept current.
     const tick = () => {
@@ -244,22 +246,26 @@ export function Welcome({ style }: { style?: CSSProperties }) {
             </ol>
           </div>
 
-          {/* The control, like the alarm's Snooze: a wide pill that runs the
-              pipeline. */}
+          {/* The control: Liqui's glass Button (components/ui/button.tsx),
+              a lens that refracts the card behind it. */}
           <div className="welcome-actions">
-            <button type="button" className="button welcome-enter" data-welcome-enter>
-              <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true" focusable="false" className="welcome-play">
-                <path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6Z" />
-              </svg>
-              {/* The running label sits invisibly underneath, so the pill is
-                  already wide enough and doesn't jump when the text changes. */}
+            <Button size="lg" className="welcome-enter" data-welcome-enter>
+              {/* The ▶ and label are centred together. The running label sits
+                  invisibly underneath, so the button is already wide enough
+                  and doesn't jump when the text changes. */}
               <span className="welcome-label">
-                <span data-welcome-label>{welcome.cta}</span>
+                <span className="welcome-label-live">
+                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" className="welcome-play">
+                    <path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6Z" />
+                  </svg>
+                  <span data-welcome-label>{welcome.cta}</span>
+                </span>
                 <span className="welcome-label-ghost" aria-hidden="true">
+                  <span className="welcome-play" />
                   {welcome.running}
                 </span>
               </span>
-            </button>
+            </Button>
           </div>
         </div>
       </div>
