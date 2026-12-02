@@ -3,7 +3,7 @@
 
 export const profile = {
   name: "Nevan Vu",
-  role: "DevOps and cloud infrastructure",
+  siteTitle: "Portfolio",
   headline: "I build, test, and automate software solutions.",
   intro: "Computer Science student at University of Ottawa.",
   location: "Toronto, Canada",

@@ -8,7 +8,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
-  title: `${profile.name}, ${profile.role}`,
+  title: `${profile.name} – ${profile.siteTitle}`,
   description: `${profile.headline} ${profile.intro}`,
 };
 
