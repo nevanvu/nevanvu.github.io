@@ -2658,7 +2658,9 @@ button {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-2);
+  /* Brighter than --ink-2: 12px text on glass over a light photo needs it
+     to clear 4.5:1. */
+  color: var(--brass-2);
 }
 
 .focus-grid {
@@ -2689,13 +2691,26 @@ button {
   color: var(--brass-2);
 }
 
-/* Certifications: kept quiet on purpose. No card or coloured tile, just a
-   muted icon and one line of text under a hairline, so it reads as a
-   footnote to the focus areas rather than competing with them. */
-.about-certs {
-  margin-top: var(--space-6);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--rule);
+/* Certifications: a footnote, the lowest rung of the About card. The
+   card reads headline → story → focus tiles → this line: it comes last,
+   under a small label, in a regular weight with a small logo, and links
+   only through its own name rather than a button.
+   On desktop it sits at the foot of the story column, level with the
+   bottom of the focus tiles, filling space that was empty. */
+/* On phones the card is one column, so the footnote moves to the very
+   end, after the focus tiles: the story's wrapper steps aside and its
+   pieces join the row directly. */
+@media (max-width: 959px) {
+  .about-text {
+    display: contents;
+  }
+  .about-text > .about-certs {
+    order: 1;
+  }
+}
+
+.cert-label {
+  margin-bottom: var(--space-2);
 }
 
 .certs {
@@ -2707,14 +2722,15 @@ button {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: var(--space-1) var(--space-3);
+  gap: var(--space-1) var(--space-2);
+  font-size: var(--fs-base);
   color: var(--ink-2);
 }
 
 .cert-icon {
   display: grid;
   flex: none;
-  height: 1.35em;
+  height: 1.4em;
   place-items: center;
 }
 
@@ -2723,29 +2739,61 @@ button {
 }
 
 .cert-body {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 var(--space-3);
   flex: 1;
   min-width: 0;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .cert-name {
-  font-weight: 500;
+  font-weight: 400;
+  /* Full cream, so the name clearly leads the dimmer exam code. */
   color: var(--ink);
 }
 
 .cert-meta {
+  white-space: nowrap;
+  /* Brighter than --ink-2: small text on glass over a light photo needs
+     it to clear 4.5:1. */
+  color: var(--brass-2);
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: var(--fs-sm);
   font-variant-numeric: tabular-nums;
 }
 
-.cert-verify {
-  font-size: var(--fs-sm);
-  font-weight: 500;
+/* The linked name keeps the text's colour; a small muted arrow is the only
+   cue, and the underline appears on hover, as with the project links. */
+.cert-link {
+  text-decoration: none;
+}
+
+.cert-link .line-icon {
+  margin-left: 0.2em;
+  vertical-align: -0.05em;
+  stroke-width: 2.25;
+  color: var(--ink-2);
+  transition: transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .cert-link:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--ink-2);
+    text-underline-offset: 0.22em;
+  }
+  .cert-link:hover .line-icon {
+    transform: translate(2px, -2px);
+  }
+}
+
+.cert-link:active {
+  opacity: 0.55;
+  transition: opacity 80ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cert-link .line-icon {
+    transition: none;
+  }
 }
 
 @media (min-width: 960px) {
@@ -2761,6 +2809,17 @@ button {
     align-items: start;
     padding-top: var(--space-7);
     border-top: 1px solid var(--rule);
+  }
+  /* The story column stretches to the focus tiles' height so the
+     certification footnote can rest at its foot. */
+  .about-text {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+  }
+  .about-text > .about-certs {
+    margin-top: auto;
+    padding-top: var(--space-6);
   }
   .about-text .prose {
     font-size: var(--fs-md);

@@ -14,6 +14,7 @@ import {
   profile,
   projects,
   stages,
+  type Certification,
   type Interest,
   type Project,
   type ProjectDetails,
@@ -191,6 +192,12 @@ function AzureLogo() {
     </svg>
   );
 }
+
+// Each certification names its logo in content.ts; this maps the name to
+// the drawing.
+const certLogos: Record<NonNullable<Certification["logo"]>, () => React.ReactElement> = {
+  azure: AzureLogo,
+};
 
 // Only finished projects are shown; ones marked placeholder wait in content.ts.
 const shownProjects = projects.filter((p) => !p.placeholder);
@@ -385,6 +392,52 @@ export default function Home() {
                   {p}
                 </p>
               ))}
+              {certifications.length > 0 && (
+                <div className="about-certs">
+                  <h3 id="certs-title" className="about-label cert-label">
+                    Certifications
+                  </h3>
+                  <ul className="certs" aria-labelledby="certs-title">
+                    {certifications.map((cert) => {
+                      const Logo = cert.logo && certLogos[cert.logo];
+                      // The issuer is left out when the name already says it.
+                      const meta = [!cert.name.includes(cert.issuer) && cert.issuer, cert.code, cert.issued]
+                        .filter(Boolean)
+                        .join(" · ");
+                      return (
+                        <li key={cert.name} className="cert">
+                          {Logo && (
+                            <span className="cert-icon" aria-hidden="true">
+                              <Logo />
+                            </span>
+                          )}
+                          <p className="cert-body">
+                            {/* With a credential page the name itself is the link,
+                                so verifying adds no extra button to the line. */}
+                            {cert.verify ? (
+                              <ExternalLink href={cert.verify} className="cert-name cert-link">
+                                {cert.name}
+                                <ArrowIcon />
+                              </ExternalLink>
+                            ) : (
+                              <span className="cert-name">{cert.name}</span>
+                            )}
+                            {meta && (
+                              <>
+                                {" "}
+                                <span className="cert-meta">
+                                  <span aria-hidden="true">· </span>
+                                  {meta}
+                                </span>
+                              </>
+                            )}
+                          </p>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
             </div>
             <div className="about-focus">
               <h3 id="focus-title" className="about-label">
@@ -402,34 +455,6 @@ export default function Home() {
               </ul>
             </div>
           </div>
-          {certifications.length > 0 && (
-            <div className="about-certs">
-              <h3 id="certs-title" className="about-label">
-                Certifications
-              </h3>
-              <ul className="certs" aria-labelledby="certs-title">
-                {certifications.map((cert) => (
-                  <li key={cert.name} className="cert">
-                    <span className="cert-icon" aria-hidden="true">
-                      <AzureLogo />
-                    </span>
-                    <div className="cert-body">
-                      <p className="cert-name">{cert.name}</p>
-                      <p className="cert-meta">
-                        {[cert.issuer, cert.code, cert.issued].filter(Boolean).join(" · ")}
-                      </p>
-                    </div>
-                    {cert.verify && (
-                      <ExternalLink href={cert.verify} className="project-link cert-verify">
-                        Verify<span className="sr-only"> {cert.name}</span>
-                        <ArrowIcon />
-                      </ExternalLink>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
         </Stage>
 
         <Stage id="experience">
