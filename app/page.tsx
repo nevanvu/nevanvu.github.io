@@ -6,6 +6,7 @@ import { StageIcon } from "@/components/StageIcon";
 import { Welcome } from "@/components/Welcome";
 import {
   about,
+  certifications,
   contact,
   experience,
   focus,
@@ -145,6 +146,48 @@ function BuildIcon() {
   return (
     <svg viewBox="0 0 24 24" width="22" height="22" focusable="false" className="line-icon">
       <path d="M8 7.5 3.5 12 8 16.5M16 7.5l4.5 4.5-4.5 4.5M13.5 5.5l-3 13" />
+    </svg>
+  );
+}
+
+// The Azure "A" mark, in its own blue gradients, beside the certification.
+// Decorative: the text beside it names the certification.
+function AzureLogo() {
+  return (
+    <svg viewBox="0 0 96 96" width="16" height="16" focusable="false" className="ms-logo">
+      <defs>
+        <linearGradient id="azure-a" x1="58.97" y1="12.7" x2="31.92" y2="92.39" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#114a8b" />
+          <stop offset="1" stopColor="#0669bc" />
+        </linearGradient>
+        <linearGradient id="azure-b" x1="67.42" y1="49.55" x2="61.16" y2="51.67" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopOpacity="0.3" />
+          <stop offset="0.07" stopOpacity="0.2" />
+          <stop offset="0.32" stopOpacity="0.1" />
+          <stop offset="0.62" stopOpacity="0.05" />
+          <stop offset="1" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id="azure-c" x1="63.46" y1="10.36" x2="93.15" y2="89.47" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#3ccbf4" />
+          <stop offset="1" stopColor="#2892df" />
+        </linearGradient>
+      </defs>
+      <path
+        fill="url(#azure-a)"
+        d="M33.34 6.54h26.04l-27.03 80.1a4.15 4.15 0 0 1-3.94 2.81H8.15a4.14 4.14 0 0 1-3.93-5.47L29.4 9.37a4.15 4.15 0 0 1 3.94-2.83Z"
+      />
+      <path
+        fill="#0078d4"
+        d="M71.18 60.26H29.88a1.91 1.91 0 0 0-1.3 3.31l26.53 24.76a4.17 4.17 0 0 0 2.85 1.12h23.38Z"
+      />
+      <path
+        fill="url(#azure-b)"
+        d="M33.34 6.54a4.12 4.12 0 0 0-3.95 2.88L4.25 83.92a4.14 4.14 0 0 0 3.91 5.54h20.79a4.44 4.44 0 0 0 3.4-2.9l5.02-14.78 17.9 16.7a4.24 4.24 0 0 0 2.67.98h23.29L71.02 60.26l-29.78.01L59.47 6.54Z"
+      />
+      <path
+        fill="url(#azure-c)"
+        d="M66.6 9.36a4.14 4.14 0 0 0-3.93-2.82H33.65a4.15 4.15 0 0 1 3.93 2.82l25.18 74.62a4.15 4.15 0 0 1-3.93 5.47h29.02a4.15 4.15 0 0 0 3.93-5.47Z"
+      />
     </svg>
   );
 }
@@ -359,6 +402,34 @@ export default function Home() {
               </ul>
             </div>
           </div>
+          {certifications.length > 0 && (
+            <div className="about-certs">
+              <h3 id="certs-title" className="about-label">
+                Certifications
+              </h3>
+              <ul className="certs" aria-labelledby="certs-title">
+                {certifications.map((cert) => (
+                  <li key={cert.name} className="cert">
+                    <span className="cert-icon" aria-hidden="true">
+                      <AzureLogo />
+                    </span>
+                    <div className="cert-body">
+                      <p className="cert-name">{cert.name}</p>
+                      <p className="cert-meta">
+                        {[cert.issuer, cert.code, cert.issued].filter(Boolean).join(" · ")}
+                      </p>
+                    </div>
+                    {cert.verify && (
+                      <ExternalLink href={cert.verify} className="project-link cert-verify">
+                        Verify<span className="sr-only"> {cert.name}</span>
+                        <ArrowIcon />
+                      </ExternalLink>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </Stage>
 
         <Stage id="experience">

@@ -50,6 +50,30 @@ export const about = [
 
 export const focus = ["Test Automation", "CI/CD pipelines", "Cloud Infrastructure", "DevSecOps"];
 
+export type Certification = {
+  name: string;
+  issuer: string;
+  /** The exam code, e.g. "AZ-900". */
+  code?: string;
+  /** When it was earned, e.g. "Dec 2026". Left out, the date isn't shown. */
+  issued?: string;
+  /** The public credential page (Microsoft Learn → Credentials → Share). */
+  verify?: string;
+  /** Colour or gradient for the icon tile, like the Experience tiles. */
+  brand?: string;
+};
+
+// Shown in the About stage, under the focus areas.
+export const certifications: Certification[] = [
+  {
+    name: "Microsoft Certified: Azure Fundamentals",
+    issuer: "Microsoft",
+    code: "AZ-900",
+    // Azure blue.
+    brand: "linear-gradient(145deg, #3ab0ff, #0078d4 55%, #0059a8)",
+  },
+];
+
 export type Role = {
   title: string;
   org: string;
