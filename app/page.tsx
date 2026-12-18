@@ -155,7 +155,7 @@ function BuildIcon() {
 // Decorative: the text beside it names the certification.
 function AzureLogo() {
   return (
-    <svg viewBox="0 0 96 96" width="16" height="16" focusable="false" className="ms-logo">
+    <svg viewBox="0 0 96 96" width="18" height="18" focusable="false" className="ms-logo">
       <defs>
         <linearGradient id="azure-a" x1="58.97" y1="12.7" x2="31.92" y2="92.39" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#114a8b" />
